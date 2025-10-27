@@ -1,24 +1,44 @@
+import { useState } from "react";
+import { useAuth } from "./AuthContext";
+
 /** Users can enter their name to receive a token from the API. */
 export default function Entrance() {
-  // TODO: call signup when form is submitted
+  const { signup } = useAuth();
+  const [name, setName] = useState("");
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!name.trim()) return;
+    try {
+      await signup(name);
+    } catch (err) {
+      console.error(err);
+      alert(err.message);
+    }
+  }
 
   return (
     <>
       <h1>Cave Entrance</h1>
-      <p>Your journey has brought you to the base of a rocky mountain.</p>
       <p>
-        The quickest path forward is through the mountain's winding tunnels, but
-        a sturdy metal gate sits closed before you.
-      </p>
-      <p>
+        Your journey has brought you to the base of a rocky mountain.
+        <p>
+          The quickest path forward is through the mountain's winding tunnels,
+          but a sturdy metal gate sits closed before you.
+        </p>
         Two giant badgers stand guard on either side of the gate, their eyes
         fixed on you. The one on the left opens its mouth, and with a deep,
         rumbling voice, it asks, "Who approaches? Speak your name."
       </p>
-      <form>
+
+      <form onSubmit={handleSubmit}>
         <label>
           Name
-          <input name="name" />
+          <input
+            name="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </label>
         <button>Respond</button>
       </form>
